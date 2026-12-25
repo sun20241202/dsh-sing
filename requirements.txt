@@ -1,0 +1,8 @@
+# dsh-sing 精简流水线依赖
+# torch 要装 CUDA 版才有显卡加速：见 setup.ps1 / setup.sh
+rvc-python>=0.1.5
+demucs>=4.1.0
+imageio-ffmpeg
+soundfile
+librosa
+numpy

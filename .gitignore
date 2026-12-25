@@ -1,0 +1,11 @@
+node_modules/
+# 音色模型与生成物不进仓库
+*.pth
+*.index
+voice-models/
+out/
+*.mp3
+*.wav
+*.log
+.venv/
+local.config.json

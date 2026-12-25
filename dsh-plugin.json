@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/T-Auto/dsh-std/8a15541117cb3c13ddb8f2468308691b6051d162/packages/manifest/schema/dsh-plugin-0.15.schema.json",
+  "manifestVersion": "0.15",
+  "id": "dsh-sing.local",
+  "name": "dsh-sing",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "AI 翻唱流水线：给一首原曲和一副 RVC 嗓子，本地跑出翻唱 mp3。",
+  "facets": {
+    "host": {
+      "entry": "lib/index.js",
+      "apiVersion": "v1alpha1"
+    }
+  },
+  "requires": {
+    "contracts": [
+      {
+        "apiVersion": "tools.dsh/v1alpha1",
+        "kind": "Tool"
+      }
+    ]
+  },
+  "permissions": [],
+  "contributes": {
+    "x-display": [
+      {
+        "title": "dsh-sing",
+        "description": "AI 翻唱：原曲 + 音色模型 → 翻唱 mp3（本地 RVC）"
+      }
+    ]
+  }
+}

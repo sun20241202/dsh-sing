@@ -1,0 +1,13 @@
+# dsh-sing 的 bundle patch —— 把「AI 翻唱」挂进 DSH 配置树
+#
+# 路径全都不用填：插件会自动找仓库旁边的
+#   .venv/ → python    pipeline/ → 流水线（自带 sing_light.py，sing_v2.py 优先）
+#   voice-models/ → 音色（.pth + .index）   songs/ → 原曲   out/ → 输出
+#
+# 想把东西放别处，再在下面 config 里写绝对路径；
+# 或者复制一份 local.config.json（本机私有，不进 git）写同样几个字段。
+
+- insert:
+    - id: sing
+      name: 'dsh-sing'
+      config: {}
