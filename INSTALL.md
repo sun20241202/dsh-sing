@@ -64,6 +64,10 @@
 第一次跑会下载模型（demucs 权重、RVC 的 hubert/rmvpe），会多等几分钟；之后有缓存。
 之后一两分钟出 mp3，路径会告诉你。
 
+**想改默认参数（不用改代码）**：说「用 sing_settings 看看现在什么参数」，
+再说「把 indexRate 改成 0.5」这样就行；要全部回默认就说「用 sing_settings reset」。
+改好的值存在仓库旁边的 `settings.json`。
+
 ---
 
 ## 常见问题

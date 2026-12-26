@@ -7,7 +7,7 @@ GitHub: https://github.com/sun20241202/dsh-sing
 丢给它一首原曲 + 一副已经训好的 RVC 音色（`.pth` + `.index`），
 它在本地跑完整条翻唱流水线：**人声分离 → 换声 → 混回伴奏 / 和声 → 母带**，输出一个 mp3。
 
-- 三个工具：`sing_song`（唱一首）、`sing_voices`（看有哪些音色）、`sing_check`（环境自检，缺什么告诉你怎么办）
+- 四个工具：`sing_song`（唱一首）、`sing_voices`（看有哪些音色）、`sing_check`（环境自检，缺什么告诉你怎么办）、`sing_settings`（改默认参数，不用改代码）
 - 不联网、不上传。全部在你自己的机器上跑
 - 自带一条精简流水线 `pipeline/sing_light.py`（demucs 分离 → RVC 换声 → 混音），不打包任何模型；
   你手上有更好的 `sing_v2.py` 就放进 `pipeline/`，会优先用它
@@ -162,6 +162,22 @@ GitHub: https://github.com/sun20241202/dsh-sing
 
 `sing_voices` 用来看看有哪些音色可用（缺 index 的会标出来）；
 `sing_check` 检查环境（python / 流水线 / 音色 / 目录 / 显卡），缺什么会告诉你下一步做什么。
+
+## 改参数（不用改代码）
+
+跟它说「**用 sing_settings 看看现在什么参数**」，它会把当前默认值列出来。
+想改就说「**把 indexRate 改成 0.5**」——改完存在仓库旁边的 `settings.json`（不进 git），之后每次 `sing_song` 不传这个参数就按新值来。
+
+| 参数 | 默认 | 范围 | 说明 |
+|---|---|---|---|
+| `transpose` | 0 | -12 ~ 12 | 移调半音数 |
+| `indexRate` | 0.55 | 0 ~ 1 | 检索强度（越高越像，太高咬字会歪） |
+| `protect` | 0.5 | 0 ~ 1 | 气声保护 |
+| `filterRadius` | 9 | 0 ~ 20 | 滤波半径 |
+| `harmGain` | 0.28 | 0 ~ 1 | 原曲和声叠回音量（0 = 不要和声） |
+
+想全部回默认：说「**用 sing_settings reset**」（或删掉 `settings.json`）。
+某一首想临时用别的值，照旧在 `sing_song` 里传那个参数就行，只影响这一次。
 
 ---
 

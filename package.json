@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "dsh-sing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "AI 翻唱流水线：给一首原曲和一副 RVC 嗓子（.pth + .index），本地跑出翻唱 mp3。",
   "type": "module",
   "main": "lib/index.js",
@@ -41,3 +41,4 @@
     "win32"
   ]
 }
+
